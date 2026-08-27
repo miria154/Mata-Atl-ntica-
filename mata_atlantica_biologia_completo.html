@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mata Atlântica | Biologia</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f3f8f1;color:#17351f}
+header{min-height:100vh;background:linear-gradient(135deg,rgba(8,55,29,.90),rgba(26,101,60,.72)),url('https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=1800&q=85') center/cover;display:flex;align-items:center;justify-content:center;text-align:center;color:white;padding:30px}
+.hero{max-width:850px}.subject{letter-spacing:4px;text-transform:uppercase;font-weight:bold;font-size:15px;opacity:.9}
+.hero h1{font-size:clamp(48px,9vw,92px);margin:18px 0 8px}.hero p{font-size:20px;line-height:1.6}
+.btn{display:inline-block;margin-top:20px;padding:14px 24px;border-radius:30px;background:#b9df72;color:#12351d;text-decoration:none;font-weight:bold;border:0;cursor:pointer;transition:.2s}
+.btn:hover{transform:translateY(-2px)}
+nav{position:sticky;top:0;z-index:10;background:#123d25;padding:12px;text-align:center;box-shadow:0 3px 15px #0002}
+nav a{color:white;text-decoration:none;margin:0 12px;font-weight:bold;font-size:14px}
+main{max-width:1100px;margin:auto;padding:55px 20px}section{margin-bottom:65px}
+.title{text-align:center;margin-bottom:30px}.title h2{font-size:34px;margin:0 0 8px}.title p{color:#53705a}
+.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.card{background:white;border-radius:18px;padding:23px;box-shadow:0 8px 25px #17351f12;border:1px solid #dce9da}
+.card h3{margin-top:0;color:#23643b}.card p{line-height:1.6}
+.explore{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:22px}
+.nature-card{height:220px;border-radius:20px;overflow:hidden;position:relative;cursor:pointer;background-size:cover;background-position:center;box-shadow:0 10px 25px #0002;transition:.25s}
+.nature-card:hover{transform:translateY(-6px)}.nature-card span{position:absolute;bottom:0;left:0;right:0;padding:22px;color:white;font-size:22px;font-weight:bold;background:linear-gradient(transparent,#000b)}
+.modal{display:none;position:fixed;inset:0;background:#07150dcc;z-index:20;align-items:center;justify-content:center;padding:20px}
+.modal.open{display:flex}.modal-box{background:white;max-width:620px;width:100%;border-radius:22px;padding:30px;position:relative}
+.close{position:absolute;right:18px;top:12px;font-size:30px;border:0;background:none;cursor:pointer}
+.fact{background:#edf7e6;border-left:5px solid #57933c;padding:15px;border-radius:8px;line-height:1.6}
+.quiz{background:#173f28;color:white;border-radius:25px;padding:30px}.q{background:#255536;padding:22px;border-radius:16px;margin:18px 0}
+.q label{display:block;background:#326c48;margin:8px 0;padding:12px;border-radius:10px;cursor:pointer}.q label:hover{background:#43845a}
+.result{text-align:center;margin-top:25px;font-size:22px;font-weight:bold}.errors{margin-top:20px;text-align:left;background:#fff;color:#17351f;border-radius:16px;padding:20px}
+.errors h3{margin-top:0}.wrong{border-left:4px solid #c94b4b;padding:10px;margin:10px 0;background:#fff4f4;border-radius:6px}
+.right{border-left:4px solid #57933c;padding:10px;background:#f0f8eb;border-radius:6px}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:30}.piece{position:absolute;width:10px;height:18px;animation:fall 2.8s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}
+footer{text-align:center;padding:35px;background:#0d2e1c;color:white}
+@media(max-width:600px){nav a{margin:0 5px;font-size:12px}.quiz{padding:18px}.hero p{font-size:17px}}
+</style>
+</head>
+<body>
+<header id="inicio"><div class="hero">
+<div class="subject">Biologia</div>
+<h1>Mata Atlântica</h1>
+<p>Uma viagem interativa por um dos biomas mais ricos e importantes do Brasil.</p>
+<a class="btn" href="#explorar">Explorar a floresta ↓</a>
+</div></header>
+
+<nav><a href="#sobre">Sobre</a><a href="#explorar">Descubra</a><a href="#impactos">Preservação</a><a href="#quiz">Quiz</a></nav>
+
+<main>
+<section id="sobre">
+<div class="title"><h2>Mata Atlântica em poucas palavras</h2><p>Informações essenciais, rápidas e fáceis de entender.</p></div>
+<div class="info-grid">
+<div class="card"><h3>📍 Localização</h3><p>Ocupa principalmente a faixa litorânea e áreas do interior do Brasil, abrangendo 17 estados.</p></div>
+<div class="card"><h3>🌎 Bioma</h3><p>É um bioma muito diverso, com florestas, restingas, manguezais, campos de altitude e outros ambientes.</p></div>
+<div class="card"><h3>☀️ Clima</h3><p>Predominam condições quentes e úmidas, mas o clima varia bastante com latitude, altitude e relevo.</p></div>
+<div class="card"><h3>🌿 Vegetação</h3><p>Apresenta árvores, arbustos, cipós, epífitas, bromélias e muitas outras formas de vida vegetal.</p></div>
+<div class="card"><h3>🦜 Biodiversidade</h3><p>Possui grande riqueza de espécies e alto número de espécies endêmicas, que não ocorrem naturalmente em outros lugares.</p></div>
+<div class="card"><h3>🌱 Ecologia</h3><p>Ajuda a proteger nascentes, conservar o solo, armazenar carbono e manter cadeias ecológicas.</p></div>
+<div class="card"><h3>🏙️ Impactos humanos</h3><p>Desmatamento, fragmentação, urbanização, poluição e mudanças climáticas ameaçam habitats e espécies.</p></div>
+<div class="card"><h3>👥 Comunidades humanas</h3><p>Povos indígenas e comunidades tradicionais possuem conhecimentos e modos de vida ligados aos ambientes da floresta.</p></div>
+<div class="card"><h3>♻️ Sustentabilidade</h3><p>Restauração, corredores ecológicos, proteção de nascentes e uso responsável dos recursos fortalecem a conservação.</p></div>
+</div>
+</section>
+
+<section id="explorar">
+<div class="title"><h2>🔎 Clique e descubra</h2><p>Animais, plantas, árvores e solo escondem histórias incríveis.</p></div>
+<div class="explore">
+<div class="nature-card" data-title="🦜 Animais" data-fact="O muriqui-do-norte é um dos maiores primatas das Américas. Ele participa da dispersão de sementes e vive em grupos com relações sociais complexas. A conservação do seu habitat protege muitas outras espécies que compartilham a mesma floresta." style="background-image:url('https://images.unsplash.com/photo-1557050543-4d5f4e07ef46?auto=format&fit=crop&w=900&q=80')"><span>🦜 Animais</span></div>
+<div class="nature-card" data-title="🌿 Plantas" data-fact="Bromélias podem acumular água entre suas folhas. Esse reservatório funciona como um pequeno ecossistema: pode abrigar larvas, insetos e outros organismos, criando relações ecológicas em poucos centímetros." style="background-image:url('https://images.unsplash.com/photo-1513836279014-a89f7a76ae86?auto=format&fit=crop&w=900&q=80')"><span>🌿 Plantas</span></div>
+<div class="nature-card" data-title="🌳 Árvores" data-fact="O pau-brasil é nativo da Mata Atlântica e sua relação com a história brasileira é muito conhecida. Menos lembrado é que árvores nativas também ajudam a formar microclimas, fornecer abrigo e alimento e sustentar redes de interações entre espécies." style="background-image:url('https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=900&q=80')"><span>🌳 Árvores</span></div>
+<div class="nature-card" data-title="🪨 Solo" data-fact="O solo da floresta não é apenas 'terra': ele abriga uma enorme comunidade de fungos, bactérias e pequenos animais. A decomposição transforma restos de folhas e outros materiais em nutrientes que voltam a alimentar as plantas, mantendo o ciclo da matéria." style="background-image:url('https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=900&q=80')"><span>🪨 Solo</span></div>
+</div>
+</section>
+
+<section id="impactos">
+<div class="title"><h2>🌎 Por que preservar?</h2><p>A floresta e a sociedade estão conectadas.</p></div>
+<div class="info-grid">
+<div class="card"><h3>💧 Água</h3><p>A vegetação ajuda a proteger nascentes, rios e o solo, favorecendo o equilíbrio do ciclo da água.</p></div>
+<div class="card"><h3>🌤️ Cidades</h3><p>Áreas verdes podem contribuir para conforto térmico, qualidade ambiental e bem-estar.</p></div>
+<div class="card"><h3>🌳 Restauração</h3><p>Recuperar áreas degradadas e conectar fragmentos pode favorecer a circulação de espécies e a regeneração da floresta.</p></div>
+</div>
+</section>
+
+<section id="quiz">
+<div class="title"><h2>🧠 Quiz — Nível muito difícil</h2><p>10 questões para testar se você realmente conhece a Mata Atlântica.</p></div>
+<div class="quiz" id="quizBox"></div>
+<div class="result" id="result"></div>
+</section>
+</main>
+
+<div class="modal" id="modal"><div class="modal-box"><button class="close" onclick="closeModal()">×</button><h2 id="modalTitle"></h2><div class="fact" id="modalFact"></div><p>💡 Curiosidade: na natureza, pequenas interações podem produzir grandes efeitos no funcionamento de um ecossistema.</p></div></div>
+<footer>Biologia • Mata Atlântica 🌿<br><small>Conhecer é o primeiro passo para conservar.</small></footer>
+<div class="confetti" id="confetti"></div>
+
+<script>
+document.querySelectorAll('.nature-card').forEach(card=>{
+ card.onclick=()=>{document.getElementById('modalTitle').textContent=card.dataset.title;document.getElementById('modalFact').textContent=card.dataset.fact;document.getElementById('modal').classList.add('open')}
+});
+function closeModal(){document.getElementById('modal').classList.remove('open')}
+document.getElementById('modal').onclick=e=>{if(e.target.id==='modal')closeModal()};
+
+const questions=[
+["1. Qual característica melhor explica o alto endemismo da Mata Atlântica?",["A uniformidade de todos os seus ambientes","A diversidade de ambientes e o isolamento histórico de populações","A ausência de variações climáticas","A predominância exclusiva de espécies introduzidas"],1],
+["2. Em um fragmento florestal isolado, a redução do fluxo gênico pode contribuir para:",["Aumento obrigatório da diversidade genética","Maior isolamento entre populações e maior vulnerabilidade genética","Eliminação da seleção natural","Formação imediata de novas espécies em todos os casos"],1],
+["3. Qual processo descreve melhor o papel de animais frugívoros na regeneração da floresta?",["Dispersão de sementes","Fixação direta de nitrogênio por todas as árvores","Evaporação das águas subterrâneas","Compactação do solo"],0],
+["4. Uma bromélia que acumula água entre suas folhas pode ser considerada importante porque:",["Cria um micro-habitat que pode ser usado por outros organismos","Impede qualquer decomposição","Transforma água em nutrientes minerais","Elimina a competição entre todas as plantas"],0],
+["5. Qual efeito é mais associado ao chamado efeito de borda em fragmentos florestais?",["Mudanças nas condições ambientais próximas às bordas","Desaparecimento automático de todas as espécies do interior","Aumento obrigatório da umidade em toda a floresta","Transformação imediata do fragmento em manguezal"],0],
+["6. Por que corredores ecológicos podem ser importantes?",["Eles tornam todos os fragmentos idênticos","Podem facilitar deslocamento, dispersão e fluxo gênico entre áreas de habitat","Impedem qualquer movimentação animal","Substituem completamente unidades de conservação"],1],
+["7. No ciclo de nutrientes da floresta, decompositores são importantes porque:",["Retiram todos os nutrientes do ecossistema","Transformam matéria orgânica, contribuindo para a disponibilização de nutrientes","Produzem luz para as plantas","Impedem a formação de húmus"],1],
+["8. Qual combinação representa melhor uma ameaça à biodiversidade da Mata Atlântica?",["Fragmentação + perda de habitat + espécies invasoras","Restauração + corredores + proteção de nascentes","Polinização + dispersão + decomposição","Proteção de áreas + fiscalização + recuperação"],0],
+["9. Qual situação pode favorecer a resiliência de um ecossistema florestal?",["Maior diversidade de espécies e habitats conectados","Redução extrema da diversidade genética","Isolamento de todas as populações","Substituição da vegetação nativa por uma única espécie"],0],
+["10. Por que conservar a Mata Atlântica também é uma questão social?",["Porque seus ecossistemas e recursos estão ligados à água, às cidades e aos modos de vida de comunidades","Porque a floresta não possui relação com seres humanos","Porque somente animais silvestres dependem dela","Porque conservação impede qualquer atividade econômica"],0]
+];
+
+let quizHTML='';
+questions.forEach((q,i)=>{
+ quizHTML+=`<div class="q"><b>${q[0]}</b>${q[1].map((op,j)=>`<label><input type="radio" name="q${i}" value="${j}"> ${String.fromCharCode(65+j)}) ${op}</label>`).join('')}</div>`;
+});
+quizHTML+=`<button class="btn" onclick="finishQuiz()">Ver meu resultado</button>`;
+document.getElementById('quizBox').innerHTML=quizHTML;
+
+function finishQuiz(){
+ let score=0, wrong=[];
+ questions.forEach((q,i)=>{
+   let a=document.querySelector(`input[name=q${i}]:checked`);
+   if(a&&+a.value===q[2]) score++;
+   else wrong.push({i,a});
+ });
+ let result=document.getElementById('result');
+ result.innerHTML=`<div>${score===10?'🏆 Perfeito! Você acertou tudo!':'📊 Você acertou '+score+' de 10.'}</div>`;
+ if(wrong.length){
+   result.innerHTML+=`<div class="errors"><h3>📌 Onde você errou</h3>${wrong.map(x=>{
+     let chosen=x.a?questions[x.i][1][+x.a.value]:'Não respondeu';
+     return `<div class="wrong"><b>${questions[x.i][0]}</b><br>❌ Sua resposta: ${chosen}<br>✅ Resposta correta: ${questions[x.i][1][questions[x.i][2]]}</div>`;
+   }).join('')}</div>`;
+ }else{
+   result.innerHTML+=`<div class="errors"><div class="right">🌿 Nenhum erro! Você dominou o quiz da Mata Atlântica.</div></div>`;
+   confetti();
+ }
+ result.scrollIntoView({behavior:'smooth',block:'center'});
+}
+function confetti(){
+ const box=document.getElementById('confetti');box.innerHTML='';
+ for(let i=0;i<150;i++){
+   let p=document.createElement('div');p.className='piece';
+   p.style.left=Math.random()*100+'%';p.style.top='-30px';
+   p.style.background=['#f5c542','#55a630','#e76f51','#4cc9f0','#9b5de5'][Math.floor(Math.random()*5)];
+   p.style.animationDelay=Math.random()*1.2+'s';box.appendChild(p)
+ }
+ setTimeout(()=>box.innerHTML='',4500);
+}
+</script>
+</body>
+</html>
